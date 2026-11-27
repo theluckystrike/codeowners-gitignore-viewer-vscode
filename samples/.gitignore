@@ -1,0 +1,9 @@
+# Build outputs
+dist/
+build/
+*.log
+
+# Negation and shadowing
+dist/
+!dist/keep.txt
+!*

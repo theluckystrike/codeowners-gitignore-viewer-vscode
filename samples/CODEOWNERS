@@ -1,0 +1,11 @@
+# Core platform ownership
+/src/api/ @acme/backend-team @alice
+/src/web/ @acme/frontend-team @bob
+/infra/ @acme/platform-team secops@acme.example.com
+
+# Duplicate pattern (shadowed by line 8)
+/docs/ @acme/docs-team
+/docs/ @acme/devrel-team
+
+# Broken syntax: missing @ on owner
+/scripts/ release-bot

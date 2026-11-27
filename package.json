@@ -1,0 +1,323 @@
+{
+  "name": "zovo-codeowners-gitignore-viewer",
+  "displayName": "CODEOWNERS & .gitignore Audit",
+  "description": "Inspect CODEOWNERS, .gitignore, .dockerignore, .cursorignore and .npmignore offline in VS Code: pattern and owner rule table, negation and shadowed-rule precedence checker, team-handle coverage breakdown, and static security findings with zero git or GitHub network calls.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/codeowners-gitignore-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/codeowners-gitignore-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/codeowners-gitignore-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "codeowners",
+    "gitignore",
+    "dockerignore",
+    "cursorignore",
+    "npmignore",
+    "security",
+    "audit",
+    "git"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-ownview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-ownview.viewer",
+        "displayName": "CODEOWNERS & .gitignore Audit",
+        "selector": [
+          {
+            "filenamePattern": "CODEOWNERS"
+          },
+          {
+            "filenamePattern": ".gitignore"
+          },
+          {
+            "filenamePattern": ".dockerignore"
+          },
+          {
+            "filenamePattern": ".cursorignore"
+          },
+          {
+            "filenamePattern": ".npmignore"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoOwnview.openWith",
+        "title": "Open in CODEOWNERS & .gitignore Audit",
+        "category": "CODEOWNERS & .gitignore Audit",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoOwnview.openSample",
+        "title": "Open the Sample CODEOWNERS File",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.openWalkthrough",
+        "title": "Get Started",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.auditIgnoreRules",
+        "title": "Audit ignore and CODEOWNERS rules (Pro, 1 free try)",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.diffRules",
+        "title": "Compare two ignore or CODEOWNERS files (Pro, 1 free try)",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.exportPolicyDoc",
+        "title": "Export ownership and ignore policy (Pro, 1 free try)",
+        "category": "CODEOWNERS & .gitignore Audit"
+      },
+      {
+        "command": "zovoOwnview.zovoPro.auditIgnoreRules",
+        "title": "Zovo Pro: Audit ignore and CODEOWNERS rules"
+      },
+      {
+        "command": "zovoOwnview.zovoPro.diffRules",
+        "title": "Zovo Pro: Compare two ignore or CODEOWNERS files"
+      },
+      {
+        "command": "zovoOwnview.zovoPro.exportPolicyDoc",
+        "title": "Zovo Pro: Export ownership and ignore policy"
+      },
+      {
+        "command": "zovoOwnview.zovoTitle.auditIgnoreRules",
+        "title": "Zovo Pro: Audit ignore and CODEOWNERS rules"
+      },
+      {
+        "command": "zovoOwnview.zovoTitle.diffRules",
+        "title": "Zovo Pro: Compare two ignore or CODEOWNERS files"
+      },
+      {
+        "command": "zovoOwnview.zovoTitle.exportPolicyDoc",
+        "title": "Zovo Pro: Export ownership and ignore policy"
+      },
+      {
+        "command": "zovoOwnview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoOwnview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoOwnview.zovoTitle.auditIgnoreRules",
+          "when": "activeCustomEditorId == 'zovo-ownview.viewer' && config.zovoOwnview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOwnview.zovoTitle.diffRules",
+          "when": "activeCustomEditorId == 'zovo-ownview.viewer' && config.zovoOwnview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOwnview.zovoTitle.exportPolicyDoc",
+          "when": "activeCustomEditorId == 'zovo-ownview.viewer' && config.zovoOwnview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoOwnview.openWith",
+          "when": "resourceFilename =~ /^(CODEOWNERS|\\.(git|docker|cursor|npm)ignore)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.auditIgnoreRules",
+          "when": "resourceFilename =~ /^(CODEOWNERS|\\.(git|docker|cursor|npm)ignore)$/i && !explorerResourceIsFolder && config.zovoOwnview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.diffRules",
+          "when": "resourceFilename =~ /^(CODEOWNERS|\\.(git|docker|cursor|npm)ignore)$/i && !explorerResourceIsFolder && config.zovoOwnview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.exportPolicyDoc",
+          "when": "resourceFilename =~ /^(CODEOWNERS|\\.(git|docker|cursor|npm)ignore)$/i && !explorerResourceIsFolder && config.zovoOwnview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoOwnview.auditIgnoreRules",
+          "when": "config.zovoOwnview.showProTools"
+        },
+        {
+          "command": "zovoOwnview.diffRules",
+          "when": "config.zovoOwnview.showProTools"
+        },
+        {
+          "command": "zovoOwnview.exportPolicyDoc",
+          "when": "config.zovoOwnview.showProTools"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.auditIgnoreRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.diffRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoOwnview.zovoPro.exportPolicyDoc",
+          "when": "false"
+        },
+        {
+          "command": "zovoOwnview.zovoTitle.auditIgnoreRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoOwnview.zovoTitle.diffRules",
+          "when": "false"
+        },
+        {
+          "command": "zovoOwnview.zovoTitle.exportPolicyDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CODEOWNERS & .gitignore Audit",
+      "properties": {
+        "zovoOwnview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in CODEOWNERS & .gitignore Audit."
+        },
+        "zovoOwnview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Rules shown on one page."
+        },
+        "zovoOwnview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (rule audit, rule diff and policy inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoOwnview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 CODEOWNERS or ignore files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoOwnview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.ownview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoOwnview.start",
+        "title": "Get started with CODEOWNERS & .gitignore Audit",
+        "description": "Inspect CODEOWNERS, .gitignore, .dockerignore, .cursorignore and .npmignore offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a CODEOWNERS or ignore file",
+            "description": "Click any CODEOWNERS, .gitignore, .dockerignore, .cursorignore or .npmignore file in the Explorer, or run Open in CODEOWNERS & .gitignore Audit.\n[Open the sample CODEOWNERS file](command:zovoOwnview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A CODEOWNERS file open in the auditor showing pattern and owner rules, shadowed-rule precedence checks, team-handle coverage breakdown, and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoOwnview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

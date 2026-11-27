@@ -1,0 +1,9 @@
+# Secrets and local env
+.env
+*.pem
+*.key
+
+# Dependencies and VCS
+node_modules/
+.git/
+dist/
